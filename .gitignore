@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Models and data (large files)
+models/
+multi_hopper_models/
+trajectories/
+*.zip
+*.npz
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+viewer_viser_mujoco_backup.py
