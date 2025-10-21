@@ -26,27 +26,81 @@ Interactive 3D visualization and reward tuning for Hopper-v5 reinforcement learn
 
 ## Quick Start
 
-### Installation
+### Prerequisites
+
+- **Python 3.11** (MuJoCo requires Python 3.11-3.13, not 3.14+)
+- **Git** (to clone the repository)
+- **4GB+ RAM** (for training)
+- **macOS, Linux, or Windows** (with WSL recommended for Windows)
+
+### Complete Setup from Scratch
+
+#### 1. Clone the Repository
 
 ```bash
-cd gui_tuner
-python3 -m venv .venv
-source .venv/bin/activate
-pip install numpy gymnasium stable-baselines3 viser mujoco
+git clone https://github.com/YOUR_USERNAME/reward-tuning-gui.git
+cd reward-tuning-gui
 ```
 
-**Note**: Requires Python 3.11+ for MuJoCo support. If you have Python 3.14, use pyenv to install 3.11:
+#### 2. Set Up Python Environment
+
+**Option A: If you have Python 3.11-3.13 installed**
 
 ```bash
-# Install pyenv
+# Create virtual environment
+python3 -m venv .venv
+
+# Activate it
+source .venv/bin/activate  # On macOS/Linux
+# OR
+.venv\Scripts\activate     # On Windows
+```
+
+**Option B: If you need to install Python 3.11 (using pyenv)**
+
+```bash
+# Install pyenv (macOS/Linux)
 curl https://pyenv.run | bash
+
+# Add to shell (add these to ~/.bashrc or ~/.zshrc)
+export PATH="$HOME/.pyenv/bin:$PATH"
+eval "$(pyenv init -)"
+eval "$(pyenv virtualenv-init -)"
+
+# Restart shell or run: source ~/.bashrc
 
 # Install Python 3.11
 pyenv install 3.11.9
 
-# Create venv with Python 3.11
+# Create virtual environment with Python 3.11
 ~/.pyenv/versions/3.11.9/bin/python3 -m venv .venv
 source .venv/bin/activate
+```
+
+**Option C: Using Conda/Miniconda**
+
+```bash
+# Create conda environment with Python 3.11
+conda create -n hopper python=3.11
+conda activate hopper
+```
+
+#### 3. Install Dependencies
+
+```bash
+# Make sure virtual environment is activated
+pip install --upgrade pip
+
+# Install all required packages
+pip install -r requirements.txt
+
+# Verify installation
+python -c "import gymnasium; import mujoco; import viser; print('✅ All packages installed!')"
+```
+
+**Manual installation (if requirements.txt fails):**
+
+```bash
 pip install numpy gymnasium stable-baselines3 viser mujoco
 ```
 
@@ -229,20 +283,75 @@ When you adjust sliders, the viewer:
 
 ## Troubleshooting
 
-### "Hopper-v4 is out of date" warning
-- Suppressed automatically in code
-- Or upgrade: All scripts use Hopper-v5
+### Environment Setup Issues
 
-### MuJoCo installation fails
-- Requires Python 3.11 (not 3.14)
-- Use pyenv to install correct version
-- See installation section above
+**"No module named 'mujoco'" or "No module named 'gymnasium'"**
+```bash
+# Make sure virtual environment is activated
+source .venv/bin/activate  # macOS/Linux
+.venv\Scripts\activate     # Windows
 
-### Viewer shows incomplete hopper
-- Fixed: Geom filtering updated to show all body parts
-- Restart viewer if issue persists
+# Reinstall dependencies
+pip install -r requirements.txt
+```
 
-### Plots don't update when scrubbing
+**"Python version not supported"**
+- MuJoCo requires Python 3.11-3.13
+- Check version: `python --version`
+- Use pyenv or conda to install Python 3.11 (see setup section)
+
+**"Command not found: python3"**
+```bash
+# Try 'python' instead of 'python3'
+python -m venv .venv
+
+# Or install Python 3
+# macOS: brew install python@3.11
+# Ubuntu: sudo apt install python3.11
+```
+
+### Training Issues
+
+**"Out of memory" during training**
+- Reduce `--num-envs` (default is 4)
+- Reduce `--timesteps`
+- Close other applications
+
+**Training is very slow**
+- Normal: 500k timesteps takes ~10-20 minutes
+- Use fewer agents: `--num-agents 1`
+- Reduce timesteps for testing: `--timesteps 100000`
+
+### Viewer Issues
+
+**"Address already in use" error**
+```bash
+# Use a different port
+python viewer_viser_mujoco.py --port 8081
+```
+
+**Viewer crashes or segfaults**
+- Use the multi-agent viewer (more stable)
+- Single viewer has known threading issues with rapid playback
+- Avoid rapid scrubbing through timeline
+
+**"No trajectories found"**
+```bash
+# Make sure you've trained first
+python train_ppo_multi.py --num-agents 5 --timesteps 1000000
+
+# Check that files exist
+ls multi_hopper_models/trajectories/
+```
+
+**Browser shows "Connection refused"**
+- Wait 2-3 seconds after starting viewer
+- Check terminal for correct URL
+- Try http://127.0.0.1:8080 instead of localhost
+
+### Plot Issues
+
+**Plots don't update when scrubbing
 - Fixed: Removed debouncing for real-time updates
 - Should update immediately on slider change
 
