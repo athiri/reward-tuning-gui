@@ -379,6 +379,9 @@ ls multi_hopper_models/trajectories/
 - Fixed: Removed debouncing for real-time updates
 - Should update immediately on slider change
 
+**Plots are not full size by default - harder to view while tuning**
+- Pending fix:
+
 ### Agent disappears after finishing
 - Fixed: Agents now freeze at last frame with "(FINISHED)" indicator
 
