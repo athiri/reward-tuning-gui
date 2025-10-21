@@ -42,6 +42,8 @@ git clone https://github.com/YOUR_USERNAME/reward-tuning-gui.git
 cd reward-tuning-gui
 ```
 
+**Note:** This repository includes pre-trained trajectories so you can start visualizing immediately without training! See "Quick Demo" section below.
+
 #### 2. Set Up Python Environment
 
 **Option A: If you have Python 3.11-3.13 installed**
@@ -104,7 +106,29 @@ python -c "import gymnasium; import mujoco; import viser; print('✅ All package
 pip install numpy gymnasium stable-baselines3 viser mujoco
 ```
 
-### Single Agent Training & Viewing
+### Quick Demo (Using Pre-Trained Trajectories)
+
+**Skip training and start visualizing immediately!**
+
+```bash
+# View the multi-agent race (5 agents with different strategies)
+python viewer_viser_mujoco_multi.py --traj-dir multi_hopper_models/trajectories
+
+# Or view a single agent
+python viewer_viser_mujoco.py --traj trajectories/hopper_rollout.npz --port 8080
+```
+
+Open http://localhost:8080 in your browser and explore:
+- ✅ Toggle agent visibility with checkboxes
+- ✅ Adjust reward weights with sliders
+- ✅ Compare cumulative vs per-timestep rewards
+- ✅ Play/pause and scrub through timeline
+
+### Training Your Own Agents
+
+**Want to train from scratch or experiment with different configurations?**
+
+#### Single Agent Training & Viewing
 
 ```bash
 # 1. Train a PPO agent (uses train_ppo_multi.py with 1 agent)

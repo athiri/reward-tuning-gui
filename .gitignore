@@ -20,12 +20,13 @@ env/
 .DS_Store
 Thumbs.db
 
-# Models and data (large files)
-models/
-multi_hopper_models/
-trajectories/
-*.zip
-*.npz
+# Models (large files - exclude from git)
+models/*.zip
+multi_hopper_models/*.zip
+multi_hopper_models/agent_*/
+
+# Trajectories are included for demo purposes
+# Only exclude if they become too large (>100MB total)
 
 # Logs
 *.log
